@@ -13,27 +13,12 @@ cask "mycel" do
     args:       ["-c", "'#{staged_path}/mycel' mcp start --all >/dev/null 2>&1 || true"],
   }
 
-  version "0.3.167"
+  version "0.3.168"
 
   on_macos do
-    on_arm do
-      sha256 "309d118c73c74edc5fc422935e678c3980a3ab7e3f8abf666f40593d7a799a03"
-      url "https://github.com/mycelpf/mycel_cli/releases/download/v#{version}/mycel_#{version}_darwin_arm64.tar.gz"
-    end
-    on_intel do
-      sha256 "dcb7b10a5b1e913a5de528e6995f13c0f43cd0e58d887c229bd0812add8dfd0e"
-      url "https://github.com/mycelpf/mycel_cli/releases/download/v#{version}/mycel_#{version}_darwin_amd64.tar.gz"
-    end
-  end
-  on_linux do
-    on_arm do
-      sha256 "95c8b091ed982f096a93e0a84aabcc7c7e6b44ea71e28f413af775062d4c43c8"
-      url "https://github.com/mycelpf/mycel_cli/releases/download/v#{version}/mycel_#{version}_linux_arm64.tar.gz"
-    end
-    on_intel do
-      sha256 "4a0e5ee17b5f2ef89a7d1a01e727e0c1c2448ad799a4627efc438c773b32d790"
-      url "https://github.com/mycelpf/mycel_cli/releases/download/v#{version}/mycel_#{version}_linux_amd64.tar.gz"
-    end
+    depends_on arch: :arm64
+    sha256 "d24bc674488161a24e3abf042d82bbf6cfef80a1c37d28cc128a49d299f7359f"
+    url "https://github.com/mycelpf/mycel_cli/releases/download/v#{version}/mycel_#{version}_darwin_arm64.tar.gz"
   end
 
   name "mycel"
@@ -43,6 +28,7 @@ cask "mycel" do
   livecheck do
     skip "Auto-generated on release."
   end
+  depends_on :macos
 
   binary "mycel"
 
