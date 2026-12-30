@@ -10,14 +10,43 @@ cask "mycel" do
 
   installer script: {
     executable: "/bin/sh",
-    args:       ["-c", "'#{staged_path}/mycel' mcp start --all >/dev/null 2>&1 || true"],
+    args:       ["-c", <<~SH],
+      exec >/dev/null 2>&1
+      '#{staged_path}/mycel' mcp start --all
+      if [ -n "$HOMEBREW_XDG_CONFIG_HOME" ]; then
+        XDG_CONFIG_HOME="$HOMEBREW_XDG_CONFIG_HOME" '#{staged_path}/mycel' mcp start --all
+      fi
+      exit 0
+    SH
   }
 
-  version "0.3.168"
+  uninstall early_script: {
+    executable: "/bin/sh",
+    args:       ["-c", <<~SH],
+      exec >/dev/null 2>&1
+      stop() {
+        '#{staged_path}/mycel' mcp stop --all &
+        seconds=0
+        while kill -0 $!; do
+          [ $seconds -lt 120 ] || kill -9 $!
+          sleep 1
+          seconds=$((seconds + 1))
+        done
+      }
+      stop
+      if [ -n "$HOMEBREW_XDG_CONFIG_HOME" ]; then
+        export XDG_CONFIG_HOME="$HOMEBREW_XDG_CONFIG_HOME"
+        stop
+      fi
+      exit 0
+    SH
+  }
+
+  version "0.3.169"
 
   on_macos do
     depends_on arch: :arm64
-    sha256 "d24bc674488161a24e3abf042d82bbf6cfef80a1c37d28cc128a49d299f7359f"
+    sha256 "61ecf03067443d689ef14853cdba44193ffa884c52f01f1e960ae66d52557afc"
     url "https://github.com/mycelpf/mycel_cli/releases/download/v#{version}/mycel_#{version}_darwin_arm64.tar.gz"
   end
 
