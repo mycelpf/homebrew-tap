@@ -42,11 +42,11 @@ cask "mycel" do
     SH
   }
 
-  version "0.3.169"
+  version "0.3.170"
 
   on_macos do
     depends_on arch: :arm64
-    sha256 "61ecf03067443d689ef14853cdba44193ffa884c52f01f1e960ae66d52557afc"
+    sha256 "e21af73b5ed869fac0cbbfd25eeb7573c87b5978cc855886df3b73a4d896b8e1"
     url "https://github.com/mycelpf/mycel_cli/releases/download/v#{version}/mycel_#{version}_darwin_arm64.tar.gz"
   end
 
